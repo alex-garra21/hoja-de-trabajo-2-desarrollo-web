@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        ul {
+            list-style-type: square;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mis Tareas</h1>
+    <input type="text" id="tituloTarea" placeholder="Nueva tarea...">
+    <button onclick="agregarTarea()">Agregar</button>
+
+    <ul id="listaTareas"></ul>
+
+    <script>
+        const API_URL = '/api/tareas'; // Ruta relativa requerida
+
+        async function cargarTareas() {
+            const res = await fetch(API_URL);
+            const tareas = await res.json();
+            const ul = document.getElementById('listaTareas');
+            ul.innerHTML = '';
+            tareas.forEach(t => {
+                const li = document.createElement('li');
+                li.textContent = t.titulo;
+                ul.appendChild(li);
+            });
+        }
+
+        async function agregarTarea() {
+            const input = document.getElementById('tituloTarea');
+            if (!input.value) return;
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ titulo: input.value })
+            });
+            input.value = '';
+            cargarTareas();
+        }
+
+        cargarTareas();
+    </script>
+</body>
+
+</html>
