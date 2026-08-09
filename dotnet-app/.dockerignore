@@ -1,0 +1,21 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# logs
+*.log
+
+# Carpetas temporales y compilados
+bin/
+obj/
+node_modules/
+.vs/
+.vscode/
+.idea/
+temp/
+tmp/
+
+# Docker files
+Dockerfile
+.dockerignore

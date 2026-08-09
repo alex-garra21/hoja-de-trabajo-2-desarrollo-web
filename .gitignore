@@ -1,3 +1,21 @@
-/api-node/node_modules
+# Dependencias
+node_modules/
+**/node_modules/
 
+# Compilados de .NET
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Entorno y credenciales
 .env
+*.env
+
+# Editores e IDEs
+.vs/
+.vscode/
+.idea/
+
+# Asegurar que dotnet-app/ no sea ignorado
+!dotnet-app/
